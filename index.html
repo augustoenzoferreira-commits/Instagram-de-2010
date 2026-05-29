@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <title>Instagram 2010 - Completo</title>
+    <style>
+        body { background-color: #d1c4a1; display: flex; justify-content: center; height: 100vh; font-family: 'Georgia', serif; margin: 0; }
+        .app-container { width: 100%; max-width: 400px; background-color: #f7f2e5; border-left: 2px solid #bda880; border-right: 2px solid #bda880; height: 100vh; position: relative; overflow-y: auto; padding-bottom: 60px; }
+        
+        header { background-color: #4a3c31; color: #fff; padding: 15px; text-align: center; font-style: italic; font-size: 24px; border-bottom: 5px solid #332a22; }
+        
+        /* Barra de Perfis no Topo */
+        .top-profiles { display: flex; gap: 10px; padding: 10px; background: #e0d8c0; border-bottom: 2px solid #bda880; overflow-x: auto; }
+        .user-thumb { text-align: center; font-size: 10px; min-width: 60px; cursor: pointer; }
+        .circle { width: 50px; height: 50px; background: #999; border-radius: 50%; margin-bottom: 5px; border: 2px solid #4a3c31; }
+
+        .screen { display: none; padding: 20px; }
+        .screen.active { display: block; }
+
+        /* Estilo do Perfil */
+        .profile-header { text-align: center; margin-bottom: 20px; }
+        .avatar-big { width: 100px; height: 100px; background: #ccc; border: 3px solid #4a3c31; margin: auto; background-size: cover; background-position: center; border-radius: 5px; }
+        .edit-form { display: none; background: #e0d8c0; padding: 15px; border: 1px solid #bda880; margin-top: 10px; }
+        .edit-form input, .edit-form textarea { width: 100%; margin-bottom: 10px; padding: 5px; font-family: Georgia; }
+
+        nav { position: fixed; bottom: 0; width: 100%; max-width: 400px; background: #4a3c31; display: flex; justify-content: space-around; padding: 10px; border-top: 3px solid #332a22; }
+        .btn-nav { color: #fff; cursor: pointer; font-size: 20px; }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    <header>Instagram</header>
+
+    <div id="feed" class="screen active">
+        <div class="top-profiles">
+            <div class="user-thumb"><div class="circle"></div>Glenna</div>
+            <div class="user-thumb"><div class="circle"></div>Anderson</div>
+            <div class="user-thumb"><div class="circle"></div>Enzo</div>
+        </div>
+        <h3 style="padding-top: 10px;">Feed</h3>
+        <div style="background: #fff; padding: 10px; border: 1px solid #ccc;">
+            <p><strong>@usuario_retro:</strong> Minha foto favorita do ano!</p>
+        </div>
+    </div>
+
+    <div id="profile" class="screen">
+        <div class="profile-header">
+            <div id="profileImg" class="avatar-big"></div>
+            <h2 id="displayUser">@usuario_retro</h2>
+            <p id="displayBio">A viver em 2010.</p>
+            <button onclick="toggleEdit()">Editar Perfil</button>
+        </div>
+
+        <div id="editForm" class="edit-form">
+            <label>Nova Foto:</label>
+            <input type="file" id="inputPhoto" accept="image/*" onchange="previewPhoto(event)">
+            <input type="text" id="inputUser" placeholder="Novo nome">
+            <textarea id="inputBio" placeholder="Nova biografia"></textarea>
+            <button onclick="saveProfile()">Guardar Alterações</button>
+        </div>
+    </div>
+
+    <nav>
+        <div class="btn-nav" onclick="showScreen('feed')">🏠</div>
+        <div class="btn-nav">🔍</div>
+        <div class="btn-nav">📸</div>
+        <div class="btn-nav" onclick="showScreen('profile')">👤</div>
+    </nav>
+</div>
+
+<script>
+    function showScreen(id) {
+        document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+    }
+
+    function toggleEdit() {
+        const form = document.getElementById('editForm');
+        form.style.display = (form.style.display === 'block') ? 'none' : 'block';
+    }
+
+    function previewPhoto(event) {
+        const reader = new FileReader();
+        reader.onload = function(){
+            document.getElementById('profileImg').style.backgroundImage = `url('${reader.result}')`;
+        };
+        reader.readAsDataURL(event.target.files[0]);
+    }
+
+    function saveProfile() {
+        const user = document.getElementById('inputUser').value;
+        const bio = document.getElementById('inputBio').value;
+
+        if (user) document.getElementById('displayUser').innerText = "@" + user;
+        if (bio) document.getElementById('displayBio').innerText = bio;
+        
+        toggleEdit();
+    }
+</script>
+</body>
+</html>
